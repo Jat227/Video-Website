@@ -1,0 +1,28 @@
+// Prisma schema for the Video Archive
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Video {
+  id                 String   @id @default(cuid())
+  title              String
+  description        String?
+  cloudinaryPublicId String   @unique
+  cloudinaryUrl      String
+  thumbnailUrl       String
+  duration           Float?   // in seconds
+  fileSize           Int?     // in bytes
+  format             String?
+  width              Int?
+  height             Int?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("videos")
+}
